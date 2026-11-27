@@ -18,23 +18,30 @@ A station-style clock screensaver for [Kiosk Satellite](https://github.com/jxlar
 <tr><td colspan="2" align="center"><img src="docs/screenshots/small-screen.webp" width="480" alt="Alpine Clock at 10:08. 960 × 480 screen · Every setting at its default"><br><sub>960 × 480 screen · Every setting at its default</sub></td></tr>
 </table>
 
-All at 10:08, with Slow drift off; every other setting at its default. Regenerate with `python3 tools/screenshots.py`.
+All at 10:08, with Slow drift off and Face: Night unless shown; every other setting at its default. Regenerate with `python3 tools/screenshots.py`.
 <!-- screenshots:end -->
 
 ## Requirements
 
-Android 7.0 or newer, on any device where Kiosk Satellite can show a screensaver. (An Echo Dot running Kiosk Satellite has no screen, so no screensaver.) Kiosk Satellite 2026.10.23 or newer.
+Android 7.0 or newer, on any device where Kiosk Satellite can show a screensaver. (An Echo Dot running Kiosk Satellite has no screen, so no screensaver.) Kiosk Satellite 2026.11.6 or newer.
 
 ## Settings
 
 Under **Plugin Manager → Alpine Clock**:
 
-- **Face**: Night (dark, the default) or Day (light). The screen around the clock stays black;
+- **Face**: Automatic (the default for a new install: the Day face by day, the Night face at night, with a two-second cross-fade between them), Night (dark) or Day (light). The screen around the clock stays black. An install from before Automatic keeps the face it had;
 - **Mountains**: the Alpine ridge across the lower half of the face, on by default;
 - **Numbers**: none (the default), 12 · 3 · 6 · 9, or all hours, in place of those hours' marks. The minute dots stay;
 - **Custom hand colours**: off, the hands follow the face. On, choose the **Hour hand**, **Minute hand** and **Second hand** colours;
 - **Size**: how much of the screen's shorter side the clock fills;
 - **Slow drift**: moves the clock a little each minute, round a small circle once an hour.
+
+Under **Night**, shown with **Face: Automatic**:
+
+- **Decide by**: **Light sensor** (night at or below **Dark below**, 5 lux by default, and day again above it by a quarter, as the stock Clock does) or **Time window** (**From** 22:00 **To** 07:00 by default). A tablet without a light sensor uses the time window;
+- **Night: widgets colour**: the corner widgets and At a Glance row at night, the Night face's own grey (#9AA29D) by default. By day they keep their own colours.
+
+Kiosk Satellite's own Night mode belongs to its Clock screensaver alone, by design: it isn't reported to plugin screensavers, so **Decide by** is what decides.
 
 Choose **Alpine Clock** under **Screensaver → Screensaver mode**. The clock follows the tablet's time and stores nothing. The face is drawn once; between minutes only the second hand moves, as a CSS animation. The numbers use the system font, so no font is shipped.
 
@@ -60,7 +67,7 @@ For testing, build the ZIP (below) and use **Plugin Manager → Developer Tools 
 
 ## Data
 
-Alpine Clock sends no data anywhere: it reads only its own files and makes no network request.
+Alpine Clock sends no data anywhere and makes no network request. Besides its own files, it reads the light sensor and which screensaver is on screen, for Face: Automatic; that is why it asks for the **host.read** permission. It reads nothing else through it.
 
 ## Develop
 
@@ -79,7 +86,7 @@ python3 tools/build.py --android-platform 35     # dist/alpine-clock-<version>.z
 
 `tools/screenshots.py` renders the Screenshots above from `assets/clock/` at a fixed time, and rewrites their captions from the settings each shot uses. It needs Chromium (or Chrome) and ffmpeg with libwebp; run it again when the face changes.
 
-The screensaver is `assets/clock/`: an HTML page, with `movement.js` turning the time into the hands' angles and `face.js` drawing the face as SVG. The Java plugin only publishes the page with its settings.
+The screensaver is `assets/clock/`: an HTML page, with `movement.js` turning the time into the hands' angles and `face.js` drawing the face as SVG. The Java plugin publishes the page with its settings, and with Face: Automatic decides when it is night (`NightRule.java`).
 
 The icon's source is `art/icon.svg`. Render it with `rsvg-convert -w 256 -h 256 art/icon.svg -o assets/icon.png`.
 

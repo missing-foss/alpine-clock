@@ -2,15 +2,16 @@
   "schemaVersion": 1,
   "id": "alpine-clock",
   "name": "Alpine Clock",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "apiVersion": 1,
   "minAndroidSdk": 24,
-  "minAppVersion": "2026.10.23",
+  "minAppVersion": "2026.11.6",
   "entryClass": "org.missing_foss.alpineclock.AlpineClockPlugin",
   "description": "A station-style clock screensaver: the second hand sweeps the dial in 58.5 seconds and waits at twelve, then the minute hand steps on. With an optional Alpine ridge across the face.",
   "author": "missing-foss",
   "license": "Apache-2.0",
   "capabilities": [
+    "host.read",
     "screensaver"
   ],
   "icon": "icon.png",
@@ -19,13 +20,14 @@
       "key": "face",
       "type": "select",
       "title": "Face",
-      "default": "Night",
+      "default": "Automatic",
       "options": [
+        "Automatic",
         "Night",
         "Day"
       ],
       "group": "Clock",
-      "description": "A dark face or a light one. The page around it is black either way."
+      "description": "Automatic wears the Day face by day and the Night face at night, as set under Night. Day and Night stay as they are."
     },
     {
       "key": "mountains",
@@ -108,11 +110,133 @@
       "default": true,
       "group": "Clock",
       "description": "Moves the clock a little each minute, round a small circle once an hour."
+    },
+    {
+      "key": "nightBy",
+      "type": "select",
+      "title": "Decide by",
+      "default": "Light sensor",
+      "options": [
+        "Light sensor",
+        "Time window"
+      ],
+      "group": "Night",
+      "visibleWhen": {
+        "key": "face",
+        "equals": "Automatic"
+      },
+      "description": "Until Kiosk Satellite tells plugins it's night: then its own Night mode decides."
+    },
+    {
+      "key": "nightLux",
+      "type": "number",
+      "title": "Dark below",
+      "default": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "lux",
+      "group": "Night",
+      "visibleWhen": {
+        "key": "nightBy",
+        "equals": "Light sensor"
+      },
+      "description": "Night at or below this; day again above it by a quarter."
+    },
+    {
+      "key": "nightFrom",
+      "type": "select",
+      "title": "From",
+      "default": "22:00",
+      "options": [
+        "00:00",
+        "01:00",
+        "02:00",
+        "03:00",
+        "04:00",
+        "05:00",
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00",
+        "21:00",
+        "22:00",
+        "23:00"
+      ],
+      "group": "Night",
+      "visibleWhen": {
+        "key": "face",
+        "equals": "Automatic"
+      },
+      "description": "Used with Decide by: Time window, or on a tablet without a light sensor."
+    },
+    {
+      "key": "nightTo",
+      "type": "select",
+      "title": "To",
+      "default": "07:00",
+      "options": [
+        "00:00",
+        "01:00",
+        "02:00",
+        "03:00",
+        "04:00",
+        "05:00",
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00",
+        "21:00",
+        "22:00",
+        "23:00"
+      ],
+      "group": "Night",
+      "visibleWhen": {
+        "key": "face",
+        "equals": "Automatic"
+      }
+    },
+    {
+      "key": "nightWidgetColor",
+      "type": "color",
+      "title": "Night: widgets colour",
+      "default": "#9AA29D",
+      "group": "Night",
+      "visibleWhen": {
+        "key": "face",
+        "equals": "Automatic"
+      },
+      "description": "The corner widgets and At a Glance at night. By default the Night face's own grey."
     }
   ],
   "groups": [
     {
       "title": "Clock"
+    },
+    {
+      "title": "Night"
     }
   ]
 }

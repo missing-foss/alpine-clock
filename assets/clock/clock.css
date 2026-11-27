@@ -17,6 +17,8 @@ html, body {
   transform: translate(-50%, -50%) translate(calc(var(--size, 85) * 1vmin * var(--drift-x, 0)), calc(var(--size, 85) * 1vmin * var(--drift-y, 0)));
 }
 #clock svg { width: 100%; height: 100%; display: block; }
+/* The face being replaced, over the new one, fading out in about two seconds. */
+#clock svg.fading { position: absolute; left: 0; top: 0; transition: opacity 2s ease-in-out; }
 /* The hands turn about the face's centre, the viewBox's origin. */
 .hand { transform-box: view-box; transform-origin: 0 0; }
 /* The system's own sans-serif: nothing is shipped. */
@@ -34,4 +36,5 @@ html, body {
 .still .hand.hour, .still .hand.minute { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .hand.hour, .hand.minute { transition: none; }
+  #clock svg.fading { transition: none; }
 }

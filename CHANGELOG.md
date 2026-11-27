@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- **Face: Automatic**, the default for new installs: the Day face by day, and the Night face when the room goes dark, with a two-second cross-fade while the hands keep moving. An existing install keeps the face it has until you choose Automatic.
+- With Automatic, the light sensor decides, at 5 lux like the stock Clock, or a time window (22:00 to 07:00) if you prefer. A tablet without a light sensor uses the window. The settings are in the new **Night** group.
+- At night the corner widgets and At a Glance row take the Night face's own grey, so they sit as quietly as its markings. The colour is a setting.
+- The clock now asks for the **host.read** permission, to read the light sensor and which screensaver is on screen. It reads nothing else.
+- Needs Kiosk Satellite 2026.11.6 or newer.
+
 ## 0.1.3
 
 - The clock page draws its face with DOM calls instead of writing it as HTML, so no setting can ever become markup. The face looks exactly as before.

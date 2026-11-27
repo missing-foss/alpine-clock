@@ -37,7 +37,9 @@ TIME = (10, 8, 37)  # one time for every still: hands apart, and between the num
 LARGE, SMALL, ANIMATION = (1280, 800), (960, 480), (800, 500)
 STILL_AT = 1500  # ms of the page's time before a still is taken
 # Settings every shot shares, and the captions don't repeat.
-COMMON = {'drift': False}
+# Every shot: no drift, and the Night face unless a shot picks Day (with
+# Face: Automatic the face would depend on the room's light).
+COMMON = {'drift': False, 'face': 'Night'}
 
 HERO = {'file': 'night', 'settings': {}}
 GRID = [
@@ -292,7 +294,7 @@ def section(captions):
         f'<table>\n' + '\n'.join(rows) + f'\n<tr><td colspan="2" align="center">'
         f'{cell(small, small_caption, small["size"][0] // 2)}</td></tr>\n</table>',
         '',
-        f'All at {TIME[0]}:{TIME[1]:02d}, with Slow drift off; every other setting at its default. '
+        f'All at {TIME[0]}:{TIME[1]:02d}, with Slow drift off and Face: Night unless shown; every other setting at its default. '
         'Regenerate with `python3 tools/screenshots.py`.',
         END,
     ])
