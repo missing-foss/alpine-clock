@@ -14,7 +14,7 @@ test('the manifest names the plugin, its entry class and its screensaver', () =>
   assert.strictEqual(manifest.id, 'alpine-clock');
   assert.strictEqual(manifest.name, 'Alpine Clock');
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
-  assert.deepStrictEqual(manifest.capabilities, ['host.read', 'screensaver']);
+  assert.deepStrictEqual(manifest.capabilities, ['host.read', 'screensaver', 'dashboard.card']);
   const entry = path.join(root, 'src', ...manifest.entryClass.split('.')) + '.java';
   assert.ok(fs.existsSync(entry), `${manifest.entryClass} has a source file`);
   assert.ok(fs.existsSync(path.join(root, 'assets', 'clock', 'index.html')), 'the renderer page is packaged');

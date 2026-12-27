@@ -4,7 +4,7 @@
 
 # Alpine Clock
 
-A station-style clock screensaver for [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite). The second hand sweeps the dial in 58.5 seconds and waits at twelve for the minute, the stop-to-go movement railway clocks have used since 1944; then the minute and hour hands step on together. An optional Alpine ridge runs across the lower half of the face.
+A station-style clock for [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite), as a screensaver and as a card on native dashboards. The second hand sweeps the dial in 58.5 seconds and waits at twelve for the minute, the stop-to-go movement railway clocks have used since 1944; then the minute and hour hands step on together. An optional Alpine ridge runs across the lower half of the face.
 
 <!-- screenshots:start -->
 ## Screenshots
@@ -23,7 +23,7 @@ All at 10:08, with Slow drift off and Face: Night unless shown; every other sett
 
 ## Requirements
 
-Android 7.0 or newer, on any device where Kiosk Satellite can show a screensaver. (An Echo Dot running Kiosk Satellite has no screen, so no screensaver.) Kiosk Satellite 2026.11.6 or newer.
+Android 7.0 or newer, on any device where Kiosk Satellite can show a screensaver. (An Echo Dot running Kiosk Satellite has no screen, so no screensaver.) Kiosk Satellite 2026.12.3 or newer.
 
 ## Settings
 
@@ -44,6 +44,17 @@ Under **Night**, shown with **Face: Automatic**:
 Kiosk Satellite's own Night mode belongs to its Clock screensaver alone, by design: it isn't reported to plugin screensavers, so **Decide by** is what decides.
 
 Choose **Alpine Clock** under **Screensaver → Screensaver mode**. The clock follows the tablet's time and stores nothing. The face is drawn once; between minutes only the second hand moves, as a CSS animation. The numbers use the system font, so no font is shipped.
+
+### The dashboard card
+
+On a native dashboard, choose **Add card** and pick **Station Clock**. It is added 6 columns wide and 3 rows high, and the clock is as large as the card allows. Each card has its own settings, apart from the screensaver's:
+
+- **Face**: Automatic (the default: Day on a light dashboard, Night on a dark one), Day or Night;
+- **Mountains**: on by default;
+- **Numbers**: none (the default), 12 · 3 · 6 · 9, or all hours;
+- **Second hand (uses more power)**: off by default. Without it, the card draws once a minute. With it, the card redraws all the time it is on screen, which uses more power and can slow a small device.
+
+A tap does what the card's own **Tap** setting says. The numbers use the system font from Kiosk Satellite 2026.12.37, and the font of the dashboard's skin before that.
 
 ## Installation
 
@@ -78,13 +89,17 @@ python3 tools/test.py                            # every test
 python3 tools/build.py --android-platform 35     # dist/alpine-clock-<version>.zip
 ```
 
+The build also writes the ZIP's SBOM beside it, `alpine-clock-<version>.zip.cdx.json` (CycloneDX 1.7, by `tools/sbom.py`), and `SHA256SUMS` over both. Nothing third-party goes into the ZIP, so the SBOM lists the plugin alone, with the ZIP's SHA-256. It fails if the ZIP gains an entry that `tools/sbom.py` doesn't name as the plugin's own (each file by name): a new file has to be looked at there, and listed in the SBOM if it isn't the plugin's own.
+
 `tools/test.py` runs:
 
 - the plugin against the SDK without a device;
-- the movement (`assets/clock/movement.js`) and the face's geometry (`assets/clock/face.js`) in Node;
+- the movement (`assets/clock/movement.js`), the face's geometry (`assets/clock/face.js`) and the card's template (`assets/cards/clock.json`) in Node;
 - the build tools' own tests.
 
 `tools/screenshots.py` renders the Screenshots above from `assets/clock/` at a fixed time, and rewrites their captions from the settings each shot uses. It needs Chromium (or Chrome) and ffmpeg with libwebp; run it again when the face changes.
+
+The card is `assets/cards/clock.json`, a template Kiosk Satellite draws itself. `node tools/card.js` writes it from `face.js`; run it again when the face changes, or the tests fail.
 
 The screensaver is `assets/clock/`: an HTML page, with `movement.js` turning the time into the hands' angles and `face.js` drawing the face as SVG. The Java plugin publishes the page with its settings, and with Face: Automatic decides when it is night (`NightRule.java`).
 

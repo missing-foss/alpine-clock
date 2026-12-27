@@ -1,0 +1,371 @@
+{
+ "type": "box",
+ "padding": 8,
+ "child": {
+  "type": "vector",
+  "view_box": [
+   200,
+   200
+  ],
+  "channels": {
+   "minutes": {
+    "follow": "=floor(now.ms / 60000) + (now.hour * 60 + now.minute - floor(now.ms / 60000) % 1440 + 2160) % 1440 - 720",
+    "duration": 220
+   },
+   "seconds": {
+    "follow": "=config.second_hand ? now.second * 0 + floor(now.ms / 1000) : 0",
+    "duration": 1000
+   }
+  },
+  "ops": [
+   {
+    "type": "group",
+    "translate": [
+     100,
+     100
+    ],
+    "ops": [
+     {
+      "type": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 99.5,
+      "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#0b0d0c' : '#2a2d2b'"
+     },
+     {
+      "type": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 93,
+      "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#171a19' : '#f6f6f1'"
+     },
+     {
+      "type": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 90.5,
+      "stroke": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#2b302d' : '#c9ccc6'",
+      "width": 0.8
+     },
+     {
+      "type": "group",
+      "visible": "=config.mountains",
+      "clip": {
+       "cx": 0,
+       "cy": 0,
+       "r": 90
+      },
+      "ops": [
+       {
+        "type": "path",
+        "d": "M -100 100 L -100 30 L -84 19 L -70 25 L -52 9 L -38 17 L -24 11 L -8 21 L 4 13 L 12 6 L 20 12 L 33 8 L 46 17 L 60 10 L 74 20 L 88 14 L 100 22 L 100 100 Z",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#1e2321' : '#dfe3dc'"
+       },
+       {
+        "type": "path",
+        "d": "M -100 100 L -100 44 L -86 35 L -72 41 L -56 30 L -44 36 L -30 31 L -16 39 L -2 33 L 10 24 L 20 12 L 25 16 L 29 19 L 36 27 L 47 33 L 60 29 L 74 37 L 88 33 L 100 40 L 100 100 Z",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#262c29' : '#c8cfc6'"
+       },
+       {
+        "type": "path",
+        "d": "M 13.01 20.39 L 15 18 L 17.5 15 L 20 12 L 22.5 14 L 25 16 L 27.5 17.88 L 29 19 L 30 20.14 L 31.03 21.32 L 31.03 21.32 L 30 22.3 L 29 21.34 L 27.5 19.9 L 25 22.3 L 22.5 19.9 L 20 22.3 L 17.5 19.9 L 15 22.3 L 13.01 20.39 Z",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#353c38' : '#fbfbf8'"
+       }
+      ]
+     },
+     {
+      "type": "path",
+      "d": "M -1.1 -83.5 A 1.1 1.1 0 1 1 1.1 -83.5 A 1.1 1.1 0 1 1 -1.1 -83.5 Z M 7.63 -83.16 A 1.1 1.1 0 1 1 9.82 -82.93 A 1.1 1.1 0 1 1 7.63 -83.16 Z M 16.28 -81.9 A 1.1 1.1 0 1 1 18.44 -81.45 A 1.1 1.1 0 1 1 16.28 -81.9 Z M 24.76 -79.75 A 1.1 1.1 0 1 1 26.85 -79.07 A 1.1 1.1 0 1 1 24.76 -79.75 Z M 32.96 -76.73 A 1.1 1.1 0 1 1 34.97 -75.83 A 1.1 1.1 0 1 1 32.96 -76.73 Z M 40.8 -72.86 A 1.1 1.1 0 1 1 42.7 -71.76 A 1.1 1.1 0 1 1 40.8 -72.86 Z M 48.19 -68.2 A 1.1 1.1 0 1 1 49.97 -66.91 A 1.1 1.1 0 1 1 48.19 -68.2 Z M 55.05 -62.79 A 1.1 1.1 0 1 1 56.69 -61.32 A 1.1 1.1 0 1 1 55.05 -62.79 Z M 61.32 -56.69 A 1.1 1.1 0 1 1 62.79 -55.05 A 1.1 1.1 0 1 1 61.32 -56.69 Z M 66.91 -49.97 A 1.1 1.1 0 1 1 68.2 -48.19 A 1.1 1.1 0 1 1 66.91 -49.97 Z M 71.76 -42.7 A 1.1 1.1 0 1 1 72.86 -40.8 A 1.1 1.1 0 1 1 71.76 -42.7 Z M 75.83 -34.97 A 1.1 1.1 0 1 1 76.73 -32.96 A 1.1 1.1 0 1 1 75.83 -34.97 Z M 79.07 -26.85 A 1.1 1.1 0 1 1 79.75 -24.76 A 1.1 1.1 0 1 1 79.07 -26.85 Z M 81.45 -18.44 A 1.1 1.1 0 1 1 81.9 -16.28 A 1.1 1.1 0 1 1 81.45 -18.44 Z M 82.93 -9.82 A 1.1 1.1 0 1 1 83.16 -7.63 A 1.1 1.1 0 1 1 82.93 -9.82 Z M 83.5 -1.1 A 1.1 1.1 0 1 1 83.5 1.1 A 1.1 1.1 0 1 1 83.5 -1.1 Z M 83.16 7.63 A 1.1 1.1 0 1 1 82.93 9.82 A 1.1 1.1 0 1 1 83.16 7.63 Z M 81.9 16.28 A 1.1 1.1 0 1 1 81.45 18.44 A 1.1 1.1 0 1 1 81.9 16.28 Z M 79.75 24.76 A 1.1 1.1 0 1 1 79.07 26.85 A 1.1 1.1 0 1 1 79.75 24.76 Z M 76.73 32.96 A 1.1 1.1 0 1 1 75.83 34.97 A 1.1 1.1 0 1 1 76.73 32.96 Z M 72.86 40.8 A 1.1 1.1 0 1 1 71.76 42.7 A 1.1 1.1 0 1 1 72.86 40.8 Z M 68.2 48.19 A 1.1 1.1 0 1 1 66.91 49.97 A 1.1 1.1 0 1 1 68.2 48.19 Z M 62.79 55.05 A 1.1 1.1 0 1 1 61.32 56.69 A 1.1 1.1 0 1 1 62.79 55.05 Z M 56.69 61.32 A 1.1 1.1 0 1 1 55.05 62.79 A 1.1 1.1 0 1 1 56.69 61.32 Z M 49.97 66.91 A 1.1 1.1 0 1 1 48.19 68.2 A 1.1 1.1 0 1 1 49.97 66.91 Z M 42.7 71.76 A 1.1 1.1 0 1 1 40.8 72.86 A 1.1 1.1 0 1 1 42.7 71.76 Z M 34.97 75.83 A 1.1 1.1 0 1 1 32.96 76.73 A 1.1 1.1 0 1 1 34.97 75.83 Z M 26.85 79.07 A 1.1 1.1 0 1 1 24.76 79.75 A 1.1 1.1 0 1 1 26.85 79.07 Z M 18.44 81.45 A 1.1 1.1 0 1 1 16.28 81.9 A 1.1 1.1 0 1 1 18.44 81.45 Z M 9.82 82.93 A 1.1 1.1 0 1 1 7.63 83.16 A 1.1 1.1 0 1 1 9.82 82.93 Z M 1.1 83.5 A 1.1 1.1 0 1 1 -1.1 83.5 A 1.1 1.1 0 1 1 1.1 83.5 Z M -7.63 83.16 A 1.1 1.1 0 1 1 -9.82 82.93 A 1.1 1.1 0 1 1 -7.63 83.16 Z M -16.28 81.9 A 1.1 1.1 0 1 1 -18.44 81.45 A 1.1 1.1 0 1 1 -16.28 81.9 Z M -24.76 79.75 A 1.1 1.1 0 1 1 -26.85 79.07 A 1.1 1.1 0 1 1 -24.76 79.75 Z M -32.96 76.73 A 1.1 1.1 0 1 1 -34.97 75.83 A 1.1 1.1 0 1 1 -32.96 76.73 Z M -40.8 72.86 A 1.1 1.1 0 1 1 -42.7 71.76 A 1.1 1.1 0 1 1 -40.8 72.86 Z M -48.19 68.2 A 1.1 1.1 0 1 1 -49.97 66.91 A 1.1 1.1 0 1 1 -48.19 68.2 Z M -55.05 62.79 A 1.1 1.1 0 1 1 -56.69 61.32 A 1.1 1.1 0 1 1 -55.05 62.79 Z M -61.32 56.69 A 1.1 1.1 0 1 1 -62.79 55.05 A 1.1 1.1 0 1 1 -61.32 56.69 Z M -66.91 49.97 A 1.1 1.1 0 1 1 -68.2 48.19 A 1.1 1.1 0 1 1 -66.91 49.97 Z M -71.76 42.7 A 1.1 1.1 0 1 1 -72.86 40.8 A 1.1 1.1 0 1 1 -71.76 42.7 Z M -75.83 34.97 A 1.1 1.1 0 1 1 -76.73 32.96 A 1.1 1.1 0 1 1 -75.83 34.97 Z M -79.07 26.85 A 1.1 1.1 0 1 1 -79.75 24.76 A 1.1 1.1 0 1 1 -79.07 26.85 Z M -81.45 18.44 A 1.1 1.1 0 1 1 -81.9 16.28 A 1.1 1.1 0 1 1 -81.45 18.44 Z M -82.93 9.82 A 1.1 1.1 0 1 1 -83.16 7.63 A 1.1 1.1 0 1 1 -82.93 9.82 Z M -83.5 1.1 A 1.1 1.1 0 1 1 -83.5 -1.1 A 1.1 1.1 0 1 1 -83.5 1.1 Z M -83.16 -7.63 A 1.1 1.1 0 1 1 -82.93 -9.82 A 1.1 1.1 0 1 1 -83.16 -7.63 Z M -81.9 -16.28 A 1.1 1.1 0 1 1 -81.45 -18.44 A 1.1 1.1 0 1 1 -81.9 -16.28 Z M -79.75 -24.76 A 1.1 1.1 0 1 1 -79.07 -26.85 A 1.1 1.1 0 1 1 -79.75 -24.76 Z M -76.73 -32.96 A 1.1 1.1 0 1 1 -75.83 -34.97 A 1.1 1.1 0 1 1 -76.73 -32.96 Z M -72.86 -40.8 A 1.1 1.1 0 1 1 -71.76 -42.7 A 1.1 1.1 0 1 1 -72.86 -40.8 Z M -68.2 -48.19 A 1.1 1.1 0 1 1 -66.91 -49.97 A 1.1 1.1 0 1 1 -68.2 -48.19 Z M -62.79 -55.05 A 1.1 1.1 0 1 1 -61.32 -56.69 A 1.1 1.1 0 1 1 -62.79 -55.05 Z M -56.69 -61.32 A 1.1 1.1 0 1 1 -55.05 -62.79 A 1.1 1.1 0 1 1 -56.69 -61.32 Z M -49.97 -66.91 A 1.1 1.1 0 1 1 -48.19 -68.2 A 1.1 1.1 0 1 1 -49.97 -66.91 Z M -42.7 -71.76 A 1.1 1.1 0 1 1 -40.8 -72.86 A 1.1 1.1 0 1 1 -42.7 -71.76 Z M -34.97 -75.83 A 1.1 1.1 0 1 1 -32.96 -76.73 A 1.1 1.1 0 1 1 -34.97 -75.83 Z M -26.85 -79.07 A 1.1 1.1 0 1 1 -24.76 -79.75 A 1.1 1.1 0 1 1 -26.85 -79.07 Z M -18.44 -81.45 A 1.1 1.1 0 1 1 -16.28 -81.9 A 1.1 1.1 0 1 1 -18.44 -81.45 Z M -9.82 -82.93 A 1.1 1.1 0 1 1 -7.63 -83.16 A 1.1 1.1 0 1 1 -9.82 -82.93 Z",
+      "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#9aa29d' : '#3a3e3b'"
+     },
+     {
+      "type": "path",
+      "visible": "=config.numbers != 'all'",
+      "d": "M 40.06 -76.18 L 45.94 -72.78 L 34.71 -57.32 L 32.29 -58.72 Z M 72.78 -45.94 L 76.18 -40.06 L 58.72 -32.29 L 57.32 -34.71 Z M 76.18 40.06 L 72.78 45.94 L 57.32 34.71 L 58.72 32.29 Z M 45.94 72.78 L 40.06 76.18 L 32.29 58.72 L 34.71 57.32 Z M -40.06 76.18 L -45.94 72.78 L -34.71 57.32 L -32.29 58.72 Z M -72.78 45.94 L -76.18 40.06 L -58.72 32.29 L -57.32 34.71 Z M -76.18 -40.06 L -72.78 -45.94 L -57.32 -34.71 L -58.72 -32.29 Z M -45.94 -72.78 L -40.06 -76.18 L -32.29 -58.72 L -34.71 -57.32 Z",
+      "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+     },
+     {
+      "type": "path",
+      "visible": "=config.numbers != 'all' && config.numbers != 'quarters'",
+      "d": "M -3.4 -86 L 3.4 -86 L 1.4 -67 L -1.4 -67 Z M 86 -3.4 L 86 3.4 L 67 1.4 L 67 -1.4 Z M 3.4 86 L -3.4 86 L -1.4 67 L 1.4 67 Z M -86 3.4 L -86 -3.4 L -67 -1.4 L -67 1.4 Z",
+      "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+     },
+     {
+      "type": "group",
+      "visible": "=config.numbers == 'quarters'",
+      "ops": [
+       {
+        "type": "text",
+        "text": "12",
+        "x": 0,
+        "y": -72.5,
+        "size": 20,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "3",
+        "x": 72.5,
+        "y": 0,
+        "size": 20,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "6",
+        "x": 0,
+        "y": 72.5,
+        "size": 20,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "9",
+        "x": -72.5,
+        "y": 0,
+        "size": 20,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       }
+      ]
+     },
+     {
+      "type": "group",
+      "visible": "=config.numbers == 'all'",
+      "ops": [
+       {
+        "type": "text",
+        "text": "12",
+        "x": 0,
+        "y": -73,
+        "size": 15,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "1",
+        "x": 36.5,
+        "y": -63.22,
+        "size": 15,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "2",
+        "x": 63.22,
+        "y": -36.5,
+        "size": 15,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "3",
+        "x": 73,
+        "y": 0,
+        "size": 15,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "4",
+        "x": 63.22,
+        "y": 36.5,
+        "size": 15,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "5",
+        "x": 36.5,
+        "y": 63.22,
+        "size": 15,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "6",
+        "x": 0,
+        "y": 73,
+        "size": 15,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "7",
+        "x": -36.5,
+        "y": 63.22,
+        "size": 15,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "8",
+        "x": -63.22,
+        "y": 36.5,
+        "size": 15,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "9",
+        "x": -73,
+        "y": 0,
+        "size": 15,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "10",
+        "x": -63.22,
+        "y": -36.5,
+        "size": 15,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       },
+       {
+        "type": "text",
+        "text": "11",
+        "x": -36.5,
+        "y": -63.22,
+        "size": 15,
+        "weight": "semibold",
+        "font": "system",
+        "align": "center",
+        "baseline": "middle",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "translate": [
+     100,
+     100
+    ],
+    "ops": [
+     {
+      "type": "group",
+      "rotate": "=anim.minutes * 0.5",
+      "ops": [
+       {
+        "type": "path",
+        "d": "M -4.25 12 L -2.5 -50 A 2.5 2.5 0 0 1 2.5 -50 L 4.25 12 A 4.25 4.25 0 0 1 -4.25 12 Z",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       }
+      ]
+     },
+     {
+      "type": "group",
+      "rotate": "=anim.minutes * 6",
+      "ops": [
+       {
+        "type": "path",
+        "d": "M -3.5 12 L -1.7 -80 A 1.7 1.7 0 0 1 1.7 -80 L 3.5 12 A 3.5 3.5 0 0 1 -3.5 12 Z",
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e9ece8' : '#161816'"
+       }
+      ]
+     },
+     {
+      "type": "group",
+      "visible": "=config.second_hand",
+      "rotate": "=360 * min(1, (now.second + 1 - pow(clamp(floor(now.ms / 1000) - anim.seconds, 0, 1), 1 / 3)) / 58.5)",
+      "ops": [
+       {
+        "type": "line",
+        "x1": 0,
+        "y1": 20,
+        "x2": 0,
+        "y2": -82,
+        "stroke": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e8953f' : '#d9822b'",
+        "width": 1.6
+       },
+       {
+        "type": "line",
+        "x1": 0,
+        "y1": 22,
+        "x2": 0,
+        "y2": 12,
+        "stroke": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e8953f' : '#d9822b'",
+        "width": 4
+       },
+       {
+        "type": "circle",
+        "cx": 0,
+        "cy": 0,
+        "r": 3.4,
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#e8953f' : '#d9822b'"
+       },
+       {
+        "type": "circle",
+        "cx": 0,
+        "cy": 0,
+        "r": 1.3,
+        "fill": "=(config.face == 'night' || config.face != 'day' && skin.dark) ? '#171a19' : '#f6f6f1'"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

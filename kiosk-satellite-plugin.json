@@ -2,19 +2,90 @@
   "schemaVersion": 1,
   "id": "alpine-clock",
   "name": "Alpine Clock",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "apiVersion": 1,
   "minAndroidSdk": 24,
-  "minAppVersion": "2026.11.6",
+  "minAppVersion": "2026.12.3",
   "entryClass": "org.missing_foss.alpineclock.AlpineClockPlugin",
-  "description": "A station-style clock screensaver: the second hand sweeps the dial in 58.5 seconds and waits at twelve, then the minute hand steps on. With an optional Alpine ridge across the face.",
+  "description": "A station-style clock, as a screensaver and as a dashboard card: the second hand sweeps the dial in 58.5 seconds and waits at twelve, then the minute hand steps on. With an optional Alpine ridge across the face.",
   "author": "missing-foss",
   "license": "Apache-2.0",
   "capabilities": [
     "host.read",
-    "screensaver"
+    "screensaver",
+    "dashboard.card"
   ],
   "icon": "icon.png",
+  "dashboard": {
+    "cards": [
+      {
+        "key": "station-clock",
+        "name": "Station Clock",
+        "description": "A station-style clock. Its second hand uses more power.",
+        "icon": "mdi:clock-outline",
+        "group": "information",
+        "template": "cards/clock.json",
+        "size": {
+          "columns": 6,
+          "rows": 3
+        },
+        "settings": [
+          {
+            "key": "face",
+            "type": "select",
+            "name": "Face",
+            "default": "auto",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatic"
+              },
+              {
+                "value": "day",
+                "label": "Day"
+              },
+              {
+                "value": "night",
+                "label": "Night"
+              }
+            ]
+          },
+          {
+            "key": "mountains",
+            "type": "switch",
+            "name": "Mountains",
+            "default": true
+          },
+          {
+            "key": "numbers",
+            "type": "select",
+            "name": "Numbers",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "quarters",
+                "label": "12 · 3 · 6 · 9"
+              },
+              {
+                "value": "all",
+                "label": "All hours"
+              }
+            ]
+          },
+          {
+            "key": "second_hand",
+            "type": "switch",
+            "name": "Second hand (uses more power)",
+            "default": false
+          }
+        ]
+      }
+    ]
+  },
   "settings": [
     {
       "key": "face",

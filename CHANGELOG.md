@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- **Station Clock**, a card for native dashboards: the same clock. Its settings are Face, Mountains, Numbers and Second hand. The second hand sweeps and waits at twelve, as on the screensaver. It is off by default: it redraws the card all the time, which uses more power and can slow a small device. Without it, the card draws only once a minute. Automatic wears the Day face on a light dashboard and the Night face on a dark one.
+- The screensaver hasn't changed.
+- The plugin now asks for the **dashboard.card** permission, which lets it bring the card.
+- Needs Kiosk Satellite 2026.12.3 or newer.
+
 ## 0.2.0
 
 - **Face: Automatic**, the default for new installs: the Day face by day, and the Night face when the room goes dark, with a two-second cross-fade while the hands keep moving. An existing install keeps the face it has until you choose Automatic.
